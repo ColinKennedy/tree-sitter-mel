@@ -95,11 +95,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # NOTE: The Windows runner ships Visual Studio 2026, which the node-gyp bundled with npm
-      # cannot find. A current node-gyp can. `npm run` puts npm's bundled node-gyp first on PATH,
-      # so prebuildify is called directly to use the newer one.
-      - name: Use a node-gyp that knows Visual Studio 2026
-        if: runner.os == 'Windows'
+      # NOTE: prebuildify runs `node-gyp` by name, and a plain shell step has none on PATH
+      # (npm only provides its bundled copy inside `npm run`). Install one everywhere. On Windows
+      # this also matters because the runner ships Visual Studio 2026, which the node-gyp bundled
+      # with npm cannot find but a current one can.
+      - name: Install node-gyp
         shell: bash
         run: npm install -g node-gyp@latest
       - run: npm install --ignore-scripts
