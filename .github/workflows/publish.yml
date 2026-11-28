@@ -151,10 +151,11 @@ jobs:
           path: prebuilds
           pattern: prebuilds-*
           merge-multiple: true
+      # NOTE: Trusted publishing (no token) needs npm 11.5.1 or newer; Node 22 ships an older one.
+      - run: npm install -g npm@latest
       - run: npm install --ignore-scripts
       - name: Publish (skipped if this version is already on npm)
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           if npm view "tree-sitter-mel@$VERSION" version > /dev/null 2>&1
