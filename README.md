@@ -21,10 +21,10 @@ pip install tree-sitter tree-sitter-mel
 ```
 
 ```python
-from tree_sitter import Language, Parser
+from tree_sitter import Parser
 import tree_sitter_mel
 
-parser = Parser(Language(tree_sitter_mel.language()))
+parser = Parser(tree_sitter_mel.language())  # language() is a tree_sitter.Language
 tree = parser.parse(b'polyCube -w 1 -n "cube";')
 print(tree.root_node)
 ```
@@ -44,6 +44,10 @@ parser.setLanguage(mel);
 const tree = parser.parse('polyCube -w 1 -n "cube";');
 console.log(tree.rootNode.toString());
 ```
+
+In Python, `tree_sitter_mel.language()` returns a real `tree_sitter.Language`. Unlike most
+grammar packages you do not wrap it in `Language(...)`; use `tree_sitter_mel.capsule()` if a tool
+needs the raw pointer.
 
 A highlight query ships with both packages (`queries/highlights.scm`,
 `tree_sitter_mel.HIGHLIGHTS_QUERY` in Python).

@@ -25,15 +25,16 @@ connectAttr "a.oc" "b.c";
 
 
 def _parse(source: bytes) -> Tree:
-    return Parser(Language(tree_sitter_mel.language())).parse(source)
+    return Parser(tree_sitter_mel.language()).parse(source)
 
 
 class Smoke(unittest.TestCase):
     """Make sure the binding works on every supported platform."""
 
     def test_language_loads(self) -> None:
-        """The capsule wraps into a tree-sitter language."""
-        Language(tree_sitter_mel.language())
+        """language() is a tree_sitter.Language, and capsule() still wraps into one."""
+        self.assertIsInstance(tree_sitter_mel.language(), Language)
+        Language(tree_sitter_mel.capsule())
 
     def test_parse_mel(self) -> None:
         """A .mel snippet parses with no errors."""
@@ -57,7 +58,7 @@ class Smoke(unittest.TestCase):
         self.assertTrue(_parse(b"proc ( {{{ ;").root_node.has_error)
 
     def _captures(self, source: bytes, query_text: str) -> dict[str, list[bytes]]:
-        language = Language(tree_sitter_mel.language())
+        language = tree_sitter_mel.language()
         captures = QueryCursor(Query(language, query_text)).captures(_parse(source).root_node)
         return {name: [node.text or b"" for node in nodes] for name, nodes in captures.items()}
 
@@ -118,7 +119,7 @@ class Smoke(unittest.TestCase):
 
     def test_highlights_query(self) -> None:
         """The bundled highlight query compiles and captures something."""
-        language = Language(tree_sitter_mel.language())
+        language = tree_sitter_mel.language()
         query = Query(language, tree_sitter_mel.HIGHLIGHTS_QUERY)
         captures = QueryCursor(query).captures(_parse(MEL).root_node)
         self.assertIn("keyword", captures)

@@ -91,6 +91,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # NOTE: The Windows runner ships Visual Studio 2026, which the node-gyp bundled with npm
+      # cannot find. A current node-gyp can.
+      - name: Use a node-gyp that knows Visual Studio 2026
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          npm install -g node-gyp@latest
+          echo "npm_config_node_gyp=$(npm prefix -g)/node_modules/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
       - run: npm install --ignore-scripts
       - run: npm run prebuildify
       - uses: actions/upload-artifact@v4
