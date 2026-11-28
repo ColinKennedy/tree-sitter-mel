@@ -1,0 +1,180 @@
+========================================
+capture
+========================================
+$a = `ls`;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier))))))
+
+========================================
+capture with flags
+========================================
+$a = `ls -sl`;
+$a = `ls -sl -type "mesh"`;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (flag)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (flag)
+          (flag)
+          (string))))))
+
+========================================
+capture whitespace
+========================================
+$a=`ls`;
+$a = ` ls -sl `;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (flag))))))
+
+========================================
+capture query
+========================================
+$a = `getAttr pCube1.tx`;
+$a = `xform -q -ws -t $obj`;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (bareword_expression
+            (bareword))))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (flag)
+          (flag)
+          (flag)
+          (variable))))))
+
+========================================
+capture with subscripted variable
+========================================
+$a = `nodeType $sel[0]`;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (subscript_expression
+            (variable)
+            (number)))))))
+
+========================================
+capture in condition
+========================================
+if (`objExists $a`) print "y";
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (variable))))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string)))))
+
+========================================
+capture as argument
+========================================
+select `ls -sl`;
+print (`ls` + "\n");
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (capture_expression
+        (command_invocation
+          (identifier)
+          (flag)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (capture_expression
+            (command_invocation
+              (identifier)))
+          (operator)
+          (string))))))
+
+========================================
+capture function
+========================================
+$a = `size($b)`;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (capture_expression
+        (call_expression
+          (identifier)
+          (variable))))))

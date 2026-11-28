@@ -1,0 +1,528 @@
+========================================
+header
+========================================
+//Maya ASCII 2016 scene
+//Name: scene.ma
+//Codeset: 1252
+requires maya "2016";
+currentUnit -l centimeter -a degree -t film;
+
+----------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (bareword_expression
+        (bareword)))))
+
+========================================
+requires with plugin
+========================================
+requires "mtoa" "3.0.0";
+requires -nodeType "aiOptions" "mtoa" "3.0.0";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (string)
+      (string)
+      (string))))
+
+========================================
+file info
+========================================
+fileInfo "application" "maya";
+fileInfo "version" "2016";
+fileInfo "osv" "Microsoft Windows 10\n";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string))))
+
+========================================
+create node
+========================================
+createNode transform -n "pCube1";
+createNode mesh -n "pCubeShape1" -p "pCube1";
+createNode transform -s -n "persp";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (string)
+      (flag)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (flag)
+      (string))))
+
+========================================
+create node with uuid
+========================================
+createNode transform -n "a" -p "b";
+	rename -uid "440B60F6-4043-BB88-2DB6-198254337F8D";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (string)
+      (flag)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (string))))
+
+========================================
+set attr
+========================================
+setAttr ".v" no;
+setAttr ".t" -type "double3" 1 2 3 ;
+setAttr -k off ".v";
+setAttr ".fl" 34.999999999999993;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (flag)
+      (string)
+      (number)
+      (number)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (number))))
+
+========================================
+set attr scientific
+========================================
+setAttr ".x" 1e-005;
+setAttr ".x" -1.5e+10;
+setAttr ".x" 5.9604644775390625e-008;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (negated_argument
+        (number))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (number))))
+
+========================================
+set attr multi line
+========================================
+setAttr ".vt[0:3]"  -0.5 -0.5 0.5 0.5 -0.5 0.5
+		-0.5 0.5 0.5 0.5 0.5 0.5;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (negated_argument
+        (number))
+      (negated_argument
+        (number))
+      (number)
+      (number)
+      (negated_argument
+        (number))
+      (number)
+      (negated_argument
+        (number))
+      (number)
+      (number)
+      (number)
+      (number)
+      (number))))
+
+========================================
+set attr size
+========================================
+setAttr -s 8 ".vt[0:7]" -0.5 -0.5 0.5 0.5 -0.5 0.5 -0.5 0.5 0.5 0.5 0.5 0.5;
+setAttr -s 6 ".fc[0:5]" -type "polyFaces"
+		f 4 0 1 2 3
+		mu 0 4 0 1 2 3;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (string)
+      (negated_argument
+        (number))
+      (negated_argument
+        (number))
+      (number)
+      (number)
+      (negated_argument
+        (number))
+      (number)
+      (negated_argument
+        (number))
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (string)
+      (flag)
+      (string)
+      (bareword_expression
+        (bareword))
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (bareword_expression
+        (bareword))
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)
+      (number))))
+
+========================================
+set attr string
+========================================
+setAttr ".imn" -type "string" "persp";
+setAttr ".hc" -type "string" "viewSet -p %camera";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (flag)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (flag)
+      (string)
+      (string))))
+
+========================================
+set attr caching flags
+========================================
+setAttr -av -k on ".tx";
+setAttr -l on -k off ".v";
+setAttr -cb on ".x";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (bareword_expression
+        (bareword))
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (string))))
+
+========================================
+connect attr
+========================================
+connectAttr "a.oc" "b.c";
+connectAttr "pCubeShape1.iog" ":initialShadingGroup.dsm" -na;
+connectAttr "a.o" "b.i[0]";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)
+      (flag)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string))))
+
+========================================
+select and add attr
+========================================
+select -ne :time1;
+	addAttr -ci true -sn "x" -ln "x" -at "double";
+	setAttr ".o" 1;
+select -ne :hardwareRenderingGlobals;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (root_namespace)
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (string)
+      (flag)
+      (string)
+      (flag)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (root_namespace)
+        (bareword)))))
+
+========================================
+file reference
+========================================
+file -r -ns "rig" -dr 1 -rfn "rigRN" -typ "mayaAscii" "scenes/rig.ma";
+file -rdi 1 -ns "a" -rfn "aRN" -op "v=0;" -typ "mayaAscii" "a.ma";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (flag)
+      (string)
+      (flag)
+      (number)
+      (flag)
+      (string)
+      (flag)
+      (string)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (string)
+      (flag)
+      (string)
+      (flag)
+      (string)
+      (flag)
+      (string)
+      (string))))
+
+========================================
+lock node
+========================================
+lockNode -l 1 "a";
+lockNode;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier))))
+
+========================================
+relationship
+========================================
+relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string)
+      (string)
+      (string))))
+
+========================================
+tabs and crlf
+========================================
+createNode transform -n "a";
+	setAttr ".v" no;
+	setAttr ".t" -type "double3" 0 0 0 ;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (flag)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (flag)
+      (string)
+      (number)
+      (number)
+      (number))))

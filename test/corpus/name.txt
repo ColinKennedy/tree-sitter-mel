@@ -1,0 +1,727 @@
+========================================
+component single index
+========================================
+select -r pCube1.e[2];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number))))))
+
+========================================
+component range
+========================================
+select -r pCube1.vtx[0:3];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number)))))))
+
+========================================
+component range with variables
+========================================
+select -r pCube1.vtx[$i:$j];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (variable)
+            (variable)))))))
+
+========================================
+component range with expressions
+========================================
+select -r pCube1.vtx[$i + 1:$j * 2];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (binary_expression
+              (variable)
+              (operator)
+              (number))
+            (binary_expression
+              (variable)
+              (operator)
+              (number))))))))
+
+========================================
+component range open ended
+========================================
+select pCube1.vtx[:3] pCube1.vtx[3:];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number))))
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)))))))
+
+========================================
+component range whitespace
+========================================
+select pCube1.vtx[ 0 : 3 ];
+select pCube1.vtx[0:3]
+  pCube1.vtx[4:5];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number))))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number))))
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number)))))))
+
+========================================
+component all
+========================================
+select -r pCube1.f[*];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_all))))))
+
+========================================
+component empty subscript
+========================================
+select -r pCube1.f[];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript)))))
+
+========================================
+component several
+========================================
+select pCube1.vtx[0] pCube1.vtx[1] pCube1.e[2:4];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number)))
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number)))
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number)))))))
+
+========================================
+component subscript then attribute
+========================================
+setAttr a.i[0].x 1;
+setAttr a.i[0].b[1] 1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number))
+        (bareword_tail))
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number))
+        (bareword_tail)
+        (bareword_subscript
+          (number)))
+      (number))))
+
+========================================
+dag path absolute
+========================================
+select -r |group1|pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+dag path nested
+========================================
+select -r |group1|pCube1|pCubeShape1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+dag path relative
+========================================
+select -r group1|pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+dag path with attribute
+========================================
+getAttr |group1|pCube1.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+dag path with component
+========================================
+select -r |group1|pCube1.vtx[0:3];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))
+        (bareword_subscript
+          (index_range
+            (number)
+            (number)))))))
+
+========================================
+dag path whitespace
+========================================
+select	-r
+  |group1|pCube1
+  |group2|pCube2  ;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword))))
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+plain name
+========================================
+select pCube1 pCube2.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (bareword_expression
+        (bareword)))))
+
+========================================
+dag path with namespaces
+========================================
+select -r |ns:a|ns:b.tx |a:b:c|d:e;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (namespace
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace_name))
+            (bareword))))
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace_name))
+            (bareword)))))))
+
+========================================
+dag path namespace varies per segment
+========================================
+select -r |foo:bar|fizz:another:buzz;
+select -r |a|b:c|d:e:f|g;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (namespace
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (bareword))))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+dag path with nested namespaces
+========================================
+select -r |a:b:c|d:e:f.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (bareword))
+          (dag_segment
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (bareword)))))))
+
+========================================
+dag path with component range
+========================================
+select -r |a|b.vtx[$i:$j] a|b.f[*];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))
+        (bareword_subscript
+          (index_range
+            (variable)
+            (variable))))
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))
+        (bareword_subscript
+          (index_all))))))
+
+========================================
+dag path then logical or
+========================================
+$a = $b || $c;
+select |a|b;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (variable))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+namespace
+========================================
+select -r ns:pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace with attribute
+========================================
+getAttr ns:pCube1.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace nested
+========================================
+select -r a:b:pCube1.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace
+            (namespace_name))
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace nested deeply
+========================================
+select -r a:b:c:d:pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace
+            (namespace
+              (namespace
+                (namespace_name))
+              (namespace_name))
+            (namespace_name))
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace root
+========================================
+select -r :pCube1;
+select -ne :time1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (root_namespace)
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (root_namespace)
+        (bareword)))))
+
+========================================
+namespace root nested
+========================================
+select -r :a:b:pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace
+            (root_namespace)
+            (namespace_name))
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace with component
+========================================
+select -r ns:pCube1.vtx[0:3];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number)))))))
+
+========================================
+namespace wildcard
+========================================
+select -r *:pCube1;
+select -r ns*:*_grp;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword)))))
+
+========================================
+namespace whitespace
+========================================
+select -r ns:pCube1
+  a:b:pCube2	:pCube3 ;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword))
+      (bareword_expression
+        (namespace
+          (namespace
+            (namespace_name))
+          (namespace_name))
+        (bareword))
+      (bareword_expression
+        (root_namespace)
+        (bareword)))))

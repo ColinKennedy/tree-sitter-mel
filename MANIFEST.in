@@ -1,0 +1,13 @@
+include binding.gyp
+include grammar.js
+include LICENSE
+include README.md
+include queries/*.scm
+include src/grammar.json
+include src/node-types.json
+include src/parser.c
+include src/tree_sitter/*.h
+include bindings/python/tree_sitter_mel/*.c
+include bindings/python/tree_sitter_mel/*.pyi
+include bindings/python/tree_sitter_mel/py.typed
+include bindings/python/tests/*.py

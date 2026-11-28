@@ -1,0 +1,24 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "mel",
+      "camelcase": "Mel",
+      "title": "MEL",
+      "scope": "source.mel",
+      "path": ".",
+      "file-types": ["mel", "ma"],
+      "highlights": ["queries/highlights.scm"],
+      "injection-regex": "^mel$",
+      "class-name": "TreeSitterMel"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Parse Autodesk Maya's MEL (.mel) and Maya ASCII (.ma) files, using tree-sitter",
+    "authors": [{"name": "Colin Kennedy"}],
+    "links": {"repository": "https://github.com/ColinKennedy/tree-sitter-mel"}
+  },
+  "bindings": {"c": true, "go": false, "node": true, "python": true, "rust": false, "swift": false, "zig": false}
+}

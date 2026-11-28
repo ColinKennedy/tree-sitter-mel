@@ -1,0 +1,76 @@
+name: Build/test
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - "**"
+
+jobs:
+  grammar:
+    name: Grammar tests - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # NOTE: Only the tree-sitter CLI is needed here. Skip compiling the Node binding
+      # (it has its own job) and fetch just the CLI's prebuilt binary.
+      - run: npm install --ignore-scripts
+      - run: npm rebuild tree-sitter-cli
+      - name: tree-sitter test (corpus + highlight)
+        run: npx tree-sitter test
+      - name: The generated parser is up to date
+        run: |
+          npx tree-sitter generate
+          git diff --exit-code -- src
+        shell: bash
+      - name: Every file in examples/ parses without errors
+        run: python scripts/check_corpus.py examples
+
+  node:
+    name: Node smoke test - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # NOTE: Builds the native addon with node-gyp (needs a C compiler; every runner has one).
+      - run: npm install
+      - run: npm run smoke
+
+  python:
+    name: Python smoke test - ${{ matrix.os }} / ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install ".[test]"
+      - run: python -m unittest discover -v -s bindings/python/tests

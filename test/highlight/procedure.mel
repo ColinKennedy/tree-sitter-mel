@@ -1,0 +1,20 @@
+// a comment
+// ^ comment
+global proc int foo(string $name, float $scale) {
+// <- keyword
+//     ^ keyword
+//          ^ type
+//              ^ function
+//                  ^ type
+//                         ^ variable.parameter
+//                                ^ type
+    int $count = 3;
+//  ^ type
+//      ^ variable
+//             ^ operator
+//               ^ number
+    return $count + size($name);
+//  ^ keyword
+//                ^ operator
+//                  ^ function.call
+}

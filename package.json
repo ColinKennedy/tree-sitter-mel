@@ -1,0 +1,27 @@
+{
+  "name": "tree-sitter-mel",
+  "version": "0.1.0",
+  "description": "Parse Autodesk Maya's MEL (.mel) and Maya ASCII (.ma) files, using tree-sitter",
+  "author": "Colin Kennedy",
+  "license": "MIT",
+  "main": "bindings/node/index.js",
+  "types": "bindings/node/index.d.ts",
+  "keywords": ["mel", "maya", "autodesk", "tree-sitter", "parser"],
+  "repository": {"type": "git", "url": "git+https://github.com/ColinKennedy/tree-sitter-mel.git"},
+  "bugs": {"url": "https://github.com/ColinKennedy/tree-sitter-mel/issues"},
+  "homepage": "https://github.com/ColinKennedy/tree-sitter-mel#readme",
+  "files": ["grammar.js", "binding.gyp", "prebuilds/**", "bindings/node/*", "queries/*", "src/**"],
+  "dependencies": {"node-addon-api": "^8.0.0", "node-gyp-build": "^4.8.0"},
+  "peerDependencies": {"tree-sitter": "^0.25.0"},
+  "peerDependenciesMeta": {"tree-sitter": {"optional": true}},
+  "devDependencies": {"tree-sitter": "^0.25.0", "tree-sitter-cli": "^0.25.10", "prebuildify": "^6.0.0"},
+  "scripts": {
+    "install": "node-gyp-build",
+    "prebuildify": "prebuildify --napi --strip",
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "smoke": "node --test bindings/node/test/smoke.js",
+    "corpus": "python scripts/check_corpus.py"
+  },
+  "tree-sitter": [{"scope": "source.mel", "file-types": ["mel", "ma"], "injection-regex": "^mel$", "highlights": ["queries/highlights.scm"]}]
+}

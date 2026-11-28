@@ -1,0 +1,22 @@
+if ($a == true) {
+// <- keyword
+//     ^ operator
+//        ^ constant.builtin
+} else {
+//^ keyword
+}
+for ($i = 0; $i < 3; $i++) {
+// <- keyword
+//              ^ operator
+//                     ^ operator
+}
+for ($item in $list) {
+//         ^ keyword
+}
+while ($a) { break; }
+// <- keyword
+//           ^ keyword
+switch ($a) { case 1: continue; default: break; }
+// <- keyword
+//            ^ keyword
+//                              ^ keyword

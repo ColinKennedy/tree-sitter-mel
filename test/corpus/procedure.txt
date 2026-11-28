@@ -1,0 +1,337 @@
+========================================
+simple
+========================================
+proc foo() {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block)))
+
+========================================
+global
+========================================
+global proc foo() {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (global_keyword)
+    (identifier)
+    (parameter_list)
+    (block)))
+
+========================================
+with parameters
+========================================
+proc foo(int $a, float $b, string $c) {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable))
+      (parameter
+        (type)
+        (variable))
+      (parameter
+        (type)
+        (variable)))
+    (block)))
+
+========================================
+with return type
+========================================
+proc int foo() {
+  return 1;
+}
+proc string bar() {
+  return "x";
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement
+        (number))))
+  (procedure_declaration
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement
+        (string)))))
+
+========================================
+array return and parameters
+========================================
+proc string[] foo(string $a[], int $b[]) {
+  return $a;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type)
+      (array_dimension))
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable)
+        (array_dimension))
+      (parameter
+        (type)
+        (variable)
+        (array_dimension)))
+    (block
+      (return_statement
+        (variable)))))
+
+========================================
+array parameter type syntax
+========================================
+global proc foo(string[] $a, float[] $b) {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (global_keyword)
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (array_dimension)
+        (variable))
+      (parameter
+        (type)
+        (array_dimension)
+        (variable)))
+    (block)))
+
+========================================
+whitespace tight
+========================================
+proc foo(int $a){return $a;}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable)))
+    (block
+      (return_statement
+        (variable)))))
+
+========================================
+whitespace loose
+========================================
+proc   int   foo  (  int  $a  ,  int  $b  )
+{
+  return  $a  ;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable))
+      (parameter
+        (type)
+        (variable)))
+    (block
+      (return_statement
+        (variable)))))
+
+========================================
+brace on next line
+========================================
+global proc foo()
+{
+    print "x";
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (global_keyword)
+    (identifier)
+    (parameter_list)
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (string))))))
+
+========================================
+body statements
+========================================
+proc foo() {
+  int $a = 1;
+  print $a;
+  $a++;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (type)
+        (declarator
+          (variable)
+          (operator)
+          (number)))
+      (command_statement
+        (command_invocation
+          (identifier)
+          (variable)))
+      (expression_statement
+        (update_expression
+          (variable)
+          (operator))))))
+
+========================================
+empty return
+========================================
+proc foo() {
+  return;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement))))
+
+========================================
+call
+========================================
+foo;
+foo 1 2;
+$a = foo(1, 2);
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (number)
+      (number)))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (number)
+        (number)))))
+
+========================================
+vector return
+========================================
+proc vector foo() {
+  return <<1, 2, 3>>;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement
+        (vector_literal
+          (number)
+          (number)
+          (number))))))
+
+========================================
+matrix parameter
+========================================
+proc foo(matrix $m[][]) {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (variable)
+        (array_dimension)
+        (array_dimension)))
+    (block)))
+
+========================================
+global variable in proc
+========================================
+proc foo() {
+  global int $gCount;
+  $gCount++;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (global_keyword)
+        (type)
+        (declarator
+          (variable)))
+      (expression_statement
+        (update_expression
+          (variable)
+          (operator))))))
