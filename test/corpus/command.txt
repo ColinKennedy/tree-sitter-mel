@@ -1,0 +1,844 @@
+========================================
+no arguments
+========================================
+ls;
+clear;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)))
+  (command_statement
+    (command_invocation
+      (identifier))))
+
+========================================
+bareword arguments
+========================================
+select pCube1;
+select pCube1 pSphere1;
+select -r pCube1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)))))
+
+========================================
+flags
+========================================
+polyCube -w 1 -h 2 -d 3;
+polyCube -w 1 -h 2 -d 3 -n "cube";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (number)
+      (flag)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (number)
+      (flag)
+      (number)
+      (flag)
+      (string))))
+
+========================================
+flags tight and loose
+========================================
+polyCube -w 1;
+polyCube    -w    1;
+polyCube	-w	1;
+polyCube
+  -w 1
+  -h 2
+  -d 3
+  ;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (number)
+      (flag)
+      (number))))
+
+========================================
+flag with space after dash
+========================================
+text - l "hello";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (spaced_flag
+        (identifier))
+      (string))))
+
+========================================
+negative argument
+========================================
+move -r -1 0 0;
+move -r -$x 0 0;
+move -r -1.5 -2 -3;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (negated_argument
+        (number))
+      (number)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (negated_argument
+        (variable))
+      (number)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (negated_argument
+        (number))
+      (negated_argument
+        (number))
+      (negated_argument
+        (number)))))
+
+========================================
+variable arguments
+========================================
+move $x $y $z;
+move $v[0] $v[1] $v[2];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (variable)
+      (variable)
+      (variable)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number)))))
+
+========================================
+expression argument
+========================================
+move ($x + 1) 0 0;
+print ("a" + "b");
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (variable)
+          (operator)
+          (number)))
+      (number)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (string)
+          (operator)
+          (string))))))
+
+========================================
+string arguments
+========================================
+print "hello";
+fileInfo "application" "maya";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (string))))
+
+========================================
+type name argument
+========================================
+setAttr -type "string" ".a" "x";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (string)
+      (string)
+      (string))))
+
+========================================
+line continuation
+========================================
+polyCube \
+  -w 1 \
+  -h 2;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (number)
+      (flag)
+      (number))))
+
+========================================
+components
+========================================
+select -r pCube1.vtx[0:3];
+select -r pCube1.f[*];
+select -r pCube1.e[2];
+select pCube1.vtx[0] pCube1.vtx[1];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (number)
+            (number))))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_all)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number)))
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (number))))))
+
+========================================
+components with expression
+========================================
+select -r pCube1.vtx[$i];
+select -r pCube1.vtx[$i:$j];
+select -r ("pCube1.vtx[" + $i + "]");
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (variable)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)
+        (bareword_subscript
+          (index_range
+            (variable)
+            (variable))))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (parenthesized_expression
+        (binary_expression
+          (binary_expression
+            (string)
+            (operator)
+            (variable))
+          (operator)
+          (string))))))
+
+========================================
+dag paths
+========================================
+select -r |group1|pCube1;
+select -r |group1|pCube1|pCubeShape1;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword))))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (dag_path_expression
+        (dag_path
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword))
+          (dag_segment
+            (bareword)))))))
+
+========================================
+namespaces
+========================================
+select -r ns:pCube1;
+select -r :pCube1;
+select -r a:b:pCube1.tx;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace_name))
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (root_namespace)
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (namespace
+          (namespace
+            (namespace_name))
+          (namespace_name))
+        (bareword)))))
+
+========================================
+wildcards
+========================================
+select -r pCube*;
+select -r *_grp;
+ls -type "transform" "*_geo";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (string)
+      (string))))
+
+========================================
+attributes
+========================================
+setAttr pCube1.tx 5;
+setAttr "pCube1.tx" 5;
+connectAttr a.out b.in;
+getAttr pCube1.t;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (number)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword)))))
+
+========================================
+vector argument
+========================================
+move <<1, 2, 3>>;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (vector_literal
+        (number)
+        (number)
+        (number)))))
+
+========================================
+array argument
+========================================
+select {"a", "b"};
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (array_literal
+        (string)
+        (string)))))
+
+========================================
+eval and python
+========================================
+eval("print 1");
+python("import maya.cmds");
+eval "print 1";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (string))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (string))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string))))
+
+========================================
+boolean arguments
+========================================
+setAttr pCube1.v off;
+setAttr pCube1.v on;
+setAttr ".v" no;
+setAttr -k on ".v";
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (bareword_expression
+        (bareword))
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)
+      (bareword_expression
+        (bareword))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword))
+      (string))))
+
+========================================
+trailing space before semicolon
+========================================
+ls ;
+select -r a ;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (bareword_expression
+        (bareword)))))
+
+========================================
+argument subscripts
+========================================
+move $v[0] $v[1] $v[$i + 1];
+move $m[0][1] $v[0].x;
+move -$v[0] 0 0;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (binary_expression
+          (variable)
+          (operator)
+          (number)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (subscript_expression
+        (subscript_expression
+          (variable)
+          (number))
+        (number))
+      (member_expression
+        (subscript_expression
+          (variable)
+          (number))
+        (member))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (negated_argument
+        (subscript_expression
+          (variable)
+          (number)))
+      (number)
+      (number))))
+
+========================================
+argument subscripts whitespace
+========================================
+move $v[0] $v [1] $v[ 2 ];
+move	$v	[0]
+  $v[1];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (subscript_expression
+        (variable)
+        (number))
+      (subscript_expression
+        (variable)
+        (number)))))
+
+========================================
+argument variable component range
+========================================
+select -r $obj.e[3:4] $obj.vtx[$i:$j] $obj.f[*];
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (subscript_expression
+        (member_expression
+          (variable)
+          (member))
+        (index_range
+          (number)
+          (number)))
+      (subscript_expression
+        (member_expression
+          (variable)
+          (member))
+        (index_range
+          (variable)
+          (variable)))
+      (subscript_expression
+        (member_expression
+          (variable)
+          (member))
+        (index_all)))))
+
+========================================
+command vs call at statement start
+========================================
+print "a";
+print ("a" + "b");
+print("a");
+print( "a" );
+setAttr("x.sx") $v;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string)))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (binary_expression
+          (string)
+          (operator)
+          (string)))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (string))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (string))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (string))
+      (variable))))
+
+========================================
+call with several arguments is a call
+========================================
+foo(1, 2);
+foo (1, 2);
+foo( 1 , 2 );
+foo();
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (call_expression
+      (identifier)
+      (number)
+      (number)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (number)
+      (number)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (number)
+      (number)))
+  (expression_statement
+    (call_expression
+      (identifier))))
+
+========================================
+call inside expression keeps being a call
+========================================
+$a = size($b);
+$a = size ($b);
+$a = size( $b ) + size ($c);
+if (size($a) > 0) print 1;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (call_expression
+          (identifier)
+          (variable))
+        (operator)
+        (call_expression
+          (identifier)
+          (variable)))))
+  (if_statement
+    (parenthesized_expression
+      (binary_expression
+        (call_expression
+          (identifier)
+          (variable))
+        (operator)
+        (number)))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (number)))))

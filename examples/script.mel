@@ -1,0 +1,16 @@
+// Create a row of cubes.
+global proc makeRow(int $count, float $spacing) {
+    for ($i = 0; $i < $count; $i++) {
+        string $cube[] = `polyCube -w 1 -h 1 -d 1 -n ("cube" + $i)`;
+        move -r ($i * $spacing) 0 0 $cube[0];
+    }
+
+    string $all[] = `ls -type "transform" "cube*"`;
+    if (size($all) > 0) {
+        select -r $all;
+    } else {
+        warning "nothing created";
+    }
+}
+
+makeRow(5, 1.5);

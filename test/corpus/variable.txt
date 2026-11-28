@@ -1,0 +1,615 @@
+========================================
+declaration
+========================================
+int $a;
+float $b;
+string $c;
+vector $d;
+matrix $e;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable))))
+
+========================================
+declaration with value
+========================================
+int $a = 1;
+float $b = 1.5;
+string $c = "x";
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (string))))
+
+========================================
+declaration whitespace tight
+========================================
+int $a=1;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number))))
+
+========================================
+declaration whitespace loose
+========================================
+int   $a   =   1   ;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number))))
+
+========================================
+declaration whitespace tabs and newlines
+========================================
+int	$a
+=
+1
+;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number))))
+
+========================================
+multiple declarators
+========================================
+int $a = 1, $b = 2, $c;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number))
+    (declarator
+      (variable)
+      (operator)
+      (number))
+    (declarator
+      (variable))))
+
+========================================
+global declaration
+========================================
+global int $gA = 3;
+global string $gS[];
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (global_keyword)
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number)))
+  (variable_declaration
+    (global_keyword)
+    (type)
+    (declarator
+      (variable)
+      (array_dimension))))
+
+========================================
+array declaration
+========================================
+string $a[];
+int $b[3];
+int $c[] = {1, 2, 3};
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)
+      (operator)
+      (array_literal
+        (number)
+        (number)
+        (number)))))
+
+========================================
+array declaration whitespace
+========================================
+string $a [ ];
+int $c[]={1,2,3};
+int $d[] = {
+  1,
+  2
+};
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)
+      (operator)
+      (array_literal
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)
+      (operator)
+      (array_literal
+        (number)
+        (number)))))
+
+========================================
+vector declaration
+========================================
+vector $v = <<1, 2, 3>>;
+vector $w = <<1,2,3>>;
+vector $x = << 1 , 2 , 3 >>;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (vector_literal
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (vector_literal
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (vector_literal
+        (number)
+        (number)
+        (number)))))
+
+========================================
+matrix declaration
+========================================
+matrix $m[2][3] = <<1, 2, 3; 4, 5, 6>>;
+matrix $n[2][2] = <<1,2;3,4>>;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number)
+          (number)))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number))))))
+
+========================================
+array dimension sizes
+========================================
+int $a[3];
+int $b[$n + 1];
+int $c[size($d)];
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (binary_expression
+          (variable)
+          (operator)
+          (number)))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (call_expression
+          (identifier)
+          (variable))))))
+
+========================================
+array dimension empty
+========================================
+string $a[];
+string $b[], $c[2];
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension))
+    (declarator
+      (variable)
+      (array_dimension
+        (number)))))
+
+========================================
+array dimensions two
+========================================
+matrix $m[2][3];
+matrix $n[][];
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)
+      (array_dimension))))
+
+========================================
+array dimension whitespace
+========================================
+int $a[3];
+int $b [ 3 ];
+int $c	[
+3
+]
+[
+4
+];
+int $d[ ];
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension))))
+
+========================================
+array dimension in proc signature
+========================================
+proc string[] f(float[] $x, int $y[], matrix $m[2][2], string $s [ ]) {
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type)
+      (array_dimension))
+    (identifier)
+    (parameter_list
+      (parameter
+        (type)
+        (array_dimension)
+        (variable))
+      (parameter
+        (type)
+        (variable)
+        (array_dimension))
+      (parameter
+        (type)
+        (variable)
+        (array_dimension
+          (number))
+        (array_dimension
+          (number)))
+      (parameter
+        (type)
+        (variable)
+        (array_dimension)))
+    (block)))
+
+========================================
+matrix literal rows
+========================================
+matrix $m[2][2] = <<1, 2; 3, 4>>;
+matrix $n[3][1] = <<1;2;3>>;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number)))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number))
+        (matrix_row
+          (number))
+        (matrix_row
+          (number))))))
+
+========================================
+matrix literal whitespace
+========================================
+matrix $m[2][2] = <<
+  1, 2;
+  3, 4
+>>;
+matrix $n[2][2]=<<1,2;3,4>>;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number)))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension
+        (number))
+      (array_dimension
+        (number))
+      (operator)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number))))))
+
+========================================
+matrix literal argument
+========================================
+setAttr -type "matrix" ".m" <<1, 0; 0, 1>>;
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (flag)
+      (string)
+      (string)
+      (matrix_literal
+        (matrix_row
+          (number)
+          (number))
+        (matrix_row
+          (number)
+          (number))))))
+
+========================================
+vector literal is not a matrix
+========================================
+vector $v = <<1, 2, 3>>;
+vector $e = <<>>;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (vector_literal
+        (number)
+        (number)
+        (number))))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (vector_literal))))
+
+========================================
+empty array literal
+========================================
+string $a[] = {};
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (array_dimension)
+      (operator)
+      (array_literal))))

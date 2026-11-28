@@ -52,4 +52,4 @@ zig-out/
 # Local-only
 external_corpus/
 *.local.md
-parser.*
+/parser.*

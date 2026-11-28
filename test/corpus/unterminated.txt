@@ -1,0 +1,79 @@
+========================================
+last statement without semicolon
+========================================
+print 1
+
+----------------------------------------
+
+(source_file
+  (command_statement
+    (command_invocation
+      (identifier)
+      (number))))
+
+========================================
+last declaration without semicolon
+========================================
+int $a = 1
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)
+      (operator)
+      (number))))
+
+========================================
+last return without semicolon in proc
+========================================
+proc int f() {
+  return 1
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (return_type
+      (type))
+    (identifier)
+    (parameter_list)
+    (block
+      (return_statement
+        (number)))))
+
+========================================
+last call without semicolon in proc
+========================================
+proc f() {
+  print 1
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))))
+
+========================================
+last expression without semicolon
+========================================
+$a = 1
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))))

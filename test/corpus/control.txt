@@ -1,0 +1,829 @@
+========================================
+if
+========================================
+if ($a) print "x";
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string)))))
+
+========================================
+if block
+========================================
+if ($a) {
+  print "x";
+}
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (string))))))
+
+========================================
+if else
+========================================
+if ($a) {
+  print "x";
+} else {
+  print "y";
+}
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (string))))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (string))))))
+
+========================================
+if else if
+========================================
+if ($a == 1) {
+  print 1;
+} else if ($a == 2) {
+  print 2;
+} else {
+  print 3;
+}
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (operator)
+        (number)))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))
+    (if_statement
+      (parenthesized_expression
+        (binary_expression
+          (variable)
+          (operator)
+          (number)))
+      (block
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number))))
+      (block
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))))))
+
+========================================
+if whitespace
+========================================
+if($a)print "x";
+if ( $a ) print "x";
+if
+(
+$a
+)
+print "x";
+else
+print "y";
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string))))
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string))))
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string)))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string)))))
+
+========================================
+else on new line
+========================================
+if ($a)
+{
+  print 1;
+}
+else
+{
+  print 2;
+}
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))))
+
+========================================
+dangling else
+========================================
+if ($a) if ($b) print 1; else print 2;
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (variable))
+    (if_statement
+      (parenthesized_expression
+        (variable))
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number)))
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))))
+
+========================================
+for
+========================================
+for ($i = 0; $i < 10; $i++) {
+  print $i;
+}
+
+----------------------------------------
+
+(source_file
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (number))
+    (update_expression
+      (variable)
+      (operator))
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (variable))))))
+
+========================================
+for whitespace
+========================================
+for($i=0;$i<10;$i++)print $i;
+for ( $i = 0 ; $i < 10 ; $i++ ) print $i;
+for
+(
+$i = 0;
+$i < 10;
+$i++
+)
+{
+}
+
+----------------------------------------
+
+(source_file
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (number))
+    (update_expression
+      (variable)
+      (operator))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (variable))))
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (number))
+    (update_expression
+      (variable)
+      (operator))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (variable))))
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (number))
+    (update_expression
+      (variable)
+      (operator))
+    (block)))
+
+========================================
+for with size call
+========================================
+int $i;
+for ($i = 0; $i < size($a); ++$i) {
+}
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (variable)))
+    (update_expression
+      (operator)
+      (variable))
+    (block)))
+
+========================================
+for with multiple expressions
+========================================
+for ($i = 0, $j = 10; $i < $j; $i++, $j--) {
+}
+
+----------------------------------------
+
+(source_file
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (variable))
+    (update_expression
+      (variable)
+      (operator))
+    (update_expression
+      (variable)
+      (operator))
+    (block)))
+
+========================================
+for with empty parts
+========================================
+for (;;) {
+  break;
+}
+
+----------------------------------------
+
+(source_file
+  (for_statement
+    (block
+      (break_statement))))
+
+========================================
+for in
+========================================
+for ($item in $list) {
+  print $item;
+}
+
+----------------------------------------
+
+(source_file
+  (for_in_statement
+    (variable)
+    (variable)
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (variable))))))
+
+========================================
+for in whitespace
+========================================
+for($item in $list)print $item;
+for ( $item   in   `ls` ) {
+}
+
+----------------------------------------
+
+(source_file
+  (for_in_statement
+    (variable)
+    (variable)
+    (command_statement
+      (command_invocation
+        (identifier)
+        (variable))))
+  (for_in_statement
+    (variable)
+    (capture_expression
+      (command_invocation
+        (identifier)))
+    (block)))
+
+========================================
+while
+========================================
+while ($a < 10) {
+  $a++;
+}
+while($a<10)$a++;
+
+----------------------------------------
+
+(source_file
+  (while_statement
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (operator)
+        (number)))
+    (block
+      (expression_statement
+        (update_expression
+          (variable)
+          (operator)))))
+  (while_statement
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (operator)
+        (number)))
+    (expression_statement
+      (update_expression
+        (variable)
+        (operator)))))
+
+========================================
+do while
+========================================
+do {
+  $a++;
+} while ($a < 10);
+do $a++; while($a<10);
+
+----------------------------------------
+
+(source_file
+  (do_while_statement
+    (block
+      (expression_statement
+        (update_expression
+          (variable)
+          (operator))))
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (do_while_statement
+    (expression_statement
+      (update_expression
+        (variable)
+        (operator)))
+    (parenthesized_expression
+      (binary_expression
+        (variable)
+        (operator)
+        (number)))))
+
+========================================
+switch
+========================================
+switch ($a) {
+  case 1:
+    print 1;
+    break;
+  case 2:
+  case 3:
+    print 23;
+    break;
+  default:
+    print 0;
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))
+        (break_statement)))
+    (case_clause
+      (number))
+    (case_clause
+      (number)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))
+        (break_statement)))
+    (default_clause
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))))))
+
+========================================
+switch string cases
+========================================
+switch ($s) {
+  case "a":
+    print 1;
+    break;
+  default:
+    break;
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (string)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))
+        (break_statement)))
+    (default_clause
+      (case_body
+        (break_statement)))))
+
+========================================
+switch fall-through has no body
+========================================
+switch ($a) {
+  case 1:
+  case 2:
+    print 12;
+    break;
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number))
+    (case_clause
+      (number)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))
+        (break_statement)))))
+
+========================================
+switch empty default
+========================================
+switch ($a) {
+  case 1: break;
+  default:
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number)
+      (case_body
+        (break_statement)))
+    (default_clause)))
+
+========================================
+switch all cases empty
+========================================
+switch ($a) {
+  case 1:
+  case 2:
+  default:
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number))
+    (case_clause
+      (number))
+    (default_clause)))
+
+========================================
+switch empty
+========================================
+switch ($a) {
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))))
+
+========================================
+switch body with several statements
+========================================
+switch ($a) {
+  case 1:
+    int $x = 1;
+    print $x;
+    { print 2; }
+    break;
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number)
+      (case_body
+        (variable_declaration
+          (type)
+          (declarator
+            (variable)
+            (operator)
+            (number)))
+        (command_statement
+          (command_invocation
+            (identifier)
+            (variable)))
+        (block
+          (command_statement
+            (command_invocation
+              (identifier)
+              (number))))
+        (break_statement)))))
+
+========================================
+switch case whitespace
+========================================
+switch($a){case 1:case 2:print 1;default:}
+switch ( $a )
+{
+	case	1	:
+		break ;
+	default	:
+}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number))
+    (case_clause
+      (number)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))))
+    (default_clause))
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number)
+      (case_body
+        (break_statement)))
+    (default_clause)))
+
+========================================
+switch whitespace
+========================================
+switch($a){case 1:print 1;break;default:print 0;}
+
+----------------------------------------
+
+(source_file
+  (switch_statement
+    (parenthesized_expression
+      (variable))
+    (case_clause
+      (number)
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))
+        (break_statement)))
+    (default_clause
+      (case_body
+        (command_statement
+          (command_invocation
+            (identifier)
+            (number)))))))
+
+========================================
+break and continue
+========================================
+for ($i = 0; $i < 3; $i++) {
+  if ($i == 1) continue;
+  if ($i == 2) break;
+}
+
+----------------------------------------
+
+(source_file
+  (for_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))
+    (binary_expression
+      (variable)
+      (operator)
+      (number))
+    (update_expression
+      (variable)
+      (operator))
+    (block
+      (if_statement
+        (parenthesized_expression
+          (binary_expression
+            (variable)
+            (operator)
+            (number)))
+        (continue_statement))
+      (if_statement
+        (parenthesized_expression
+          (binary_expression
+            (variable)
+            (operator)
+            (number)))
+        (break_statement)))))
+
+========================================
+nested blocks
+========================================
+{
+  {
+    int $a = 1;
+  }
+}
+
+----------------------------------------
+
+(source_file
+  (block
+    (block
+      (variable_declaration
+        (type)
+        (declarator
+          (variable)
+          (operator)
+          (number))))))
+
+========================================
+empty statement
+========================================
+;
+;;
+
+----------------------------------------
+
+(source_file
+  (empty_statement)
+  (empty_statement)
+  (empty_statement))
+
+========================================
+catch
+========================================
+if (catch(`select -r nothing`)) print "failed";
+catch(`ls`);
+
+----------------------------------------
+
+(source_file
+  (if_statement
+    (parenthesized_expression
+      (call_expression
+        (identifier)
+        (capture_expression
+          (command_invocation
+            (identifier)
+            (flag)
+            (bareword_expression
+              (bareword))))))
+    (command_statement
+      (command_invocation
+        (identifier)
+        (string))))
+  (command_statement
+    (command_invocation
+      (identifier)
+      (parenthesized_expression
+        (capture_expression
+          (command_invocation
+            (identifier)))))))

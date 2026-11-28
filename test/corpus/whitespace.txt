@@ -1,0 +1,159 @@
+========================================
+blank lines and indentation
+========================================
+   int $a;
+
+		int $b;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable))))
+
+========================================
+crlf line endings
+========================================
+int $a;
+int $b;
+
+proc f() {
+	print $a;
+}
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (variable_declaration
+    (type)
+    (declarator
+      (variable)))
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (variable))))))
+
+========================================
+tabs everywhere
+========================================
+proc	f	(	)	{
+	print	1	;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (command_statement
+        (command_invocation
+          (identifier)
+          (number))))))
+
+========================================
+everything on one line
+========================================
+proc f(){int $a=1;if($a){print $a;}else{print 0;}}f;
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (type)
+        (declarator
+          (variable)
+          (operator)
+          (number)))
+      (if_statement
+        (parenthesized_expression
+          (variable))
+        (block
+          (command_statement
+            (command_invocation
+              (identifier)
+              (variable))))
+        (block
+          (command_statement
+            (command_invocation
+              (identifier)
+              (number)))))))
+  (command_statement
+    (command_invocation
+      (identifier))))
+
+========================================
+everything one token per line
+========================================
+proc
+f
+(
+)
+{
+int
+$a
+=
+1
+;
+}
+
+----------------------------------------
+
+(source_file
+  (procedure_declaration
+    (identifier)
+    (parameter_list)
+    (block
+      (variable_declaration
+        (type)
+        (declarator
+          (variable)
+          (operator)
+          (number))))))
+
+========================================
+non-ascii in strings and comments
+========================================
+// café
+print "日本語";
+
+----------------------------------------
+
+(source_file
+  (comment)
+  (command_statement
+    (command_invocation
+      (identifier)
+      (string))))
+
+========================================
+no trailing newline
+========================================
+int $a;
+
+----------------------------------------
+
+(source_file
+  (variable_declaration
+    (type)
+    (declarator
+      (variable))))

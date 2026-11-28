@@ -1,0 +1,14 @@
+polyCube -w 1 -n "cube";
+// <- function.call
+//       ^ attribute
+//          ^ number
+//               ^ string
+select -r pCube1.vtx[0:3];
+//        ^ string.special
+//                   ^ number
+$a = `ls -sl`;
+//   ^ punctuation.bracket
+//    ^ function.call
+//       ^ attribute
+text - l "x";
+//     ^ attribute

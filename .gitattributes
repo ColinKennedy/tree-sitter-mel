@@ -6,3 +6,6 @@ src/** linguist-generated
 # Zig bindings
 build.zig linguist-generated
 build.zig.zon linguist-generated
+
+# Corpus tests contain deliberate CRLF input; keep the bytes exactly as written.
+test/corpus/*.txt -text

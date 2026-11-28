@@ -1,0 +1,598 @@
+========================================
+arithmetic
+========================================
+$a = 1 + 2 * 3 - 4 / 5 % 6;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (number)
+          (operator)
+          (binary_expression
+            (number)
+            (operator)
+            (number)))
+        (operator)
+        (binary_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number))
+          (operator)
+          (number))))))
+
+========================================
+arithmetic whitespace tight
+========================================
+$a=1+2*3-4/5%6;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (number)
+          (operator)
+          (binary_expression
+            (number)
+            (operator)
+            (number)))
+        (operator)
+        (binary_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number))
+          (operator)
+          (number))))))
+
+========================================
+arithmetic whitespace loose
+========================================
+$a  =  1  +  2
+  *  3;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (number)
+        (operator)
+        (binary_expression
+          (number)
+          (operator)
+          (number))))))
+
+========================================
+power and cross product
+========================================
+$a = 2 ^ 3;
+$a = $u ^ $v;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (number)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (variable)))))
+
+========================================
+comparison
+========================================
+$a = $b == 1;
+$a = $b != 1;
+$a = $b < 1;
+$a = $b <= 1;
+$a = $b > 1;
+$a = $b >= 1;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (variable)
+        (operator)
+        (number)))))
+
+========================================
+logic
+========================================
+$a = $b && $c || !$d;
+$a = $b&&$c||!$d;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (variable)
+          (operator)
+          (variable))
+        (operator)
+        (unary_expression
+          (operator)
+          (variable)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (variable)
+          (operator)
+          (variable))
+        (operator)
+        (unary_expression
+          (operator)
+          (variable))))))
+
+========================================
+unary
+========================================
+$a = -$b;
+$a = +$b;
+$a = !$b;
+$a = -(1 + 2);
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (unary_expression
+        (operator)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (unary_expression
+        (operator)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (unary_expression
+        (operator)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (unary_expression
+        (operator)
+        (parenthesized_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number)))))))
+
+========================================
+increment
+========================================
+$a++;
+$a--;
+++$a;
+--$a;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (update_expression
+      (variable)
+      (operator)))
+  (expression_statement
+    (update_expression
+      (variable)
+      (operator)))
+  (expression_statement
+    (update_expression
+      (operator)
+      (variable)))
+  (expression_statement
+    (update_expression
+      (operator)
+      (variable))))
+
+========================================
+compound assignment
+========================================
+$a += 1;
+$a -= 1;
+$a *= 2;
+$a /= 2;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number)))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number)))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number)))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (number))))
+
+========================================
+ternary
+========================================
+$a = $b ? 1 : 2;
+$a=$b?1:2;
+$a = $b ? $c ? 1 : 2 : 3;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (ternary_expression
+        (variable)
+        (number)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (ternary_expression
+        (variable)
+        (number)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (ternary_expression
+        (variable)
+        (ternary_expression
+          (variable)
+          (number)
+          (number))
+        (number)))))
+
+========================================
+parenthesised
+========================================
+$a = (1 + 2) * 3;
+$a = ( 1 + 2 ) * 3;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number)))
+        (operator)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (number)
+            (operator)
+            (number)))
+        (operator)
+        (number)))))
+
+========================================
+cast
+========================================
+$a = (int) 1.5;
+$a = (float)$b;
+$a = (string) $b;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (cast_expression
+        (type)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (cast_expression
+        (type)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (cast_expression
+        (type)
+        (variable)))))
+
+========================================
+subscript
+========================================
+$a = $b[0];
+$a = $b[$i + 1];
+$a = $b[ 0 ];
+$b[0] = 1;
+$m[0][1] = 2;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (subscript_expression
+        (variable)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (subscript_expression
+        (variable)
+        (binary_expression
+          (variable)
+          (operator)
+          (number)))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (subscript_expression
+        (variable)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (subscript_expression
+        (variable)
+        (number))
+      (operator)
+      (number)))
+  (expression_statement
+    (assignment_expression
+      (subscript_expression
+        (subscript_expression
+          (variable)
+          (number))
+        (number))
+      (operator)
+      (number))))
+
+========================================
+component of vector
+========================================
+$a = $v.x;
+$a = $v.y + $v.z;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (member_expression
+        (variable)
+        (member))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (member_expression
+          (variable)
+          (member))
+        (operator)
+        (member_expression
+          (variable)
+          (member))))))
+
+========================================
+function call
+========================================
+$a = size($b);
+$a = size ( $b );
+$a = pow(2, 3);
+$a = pow( 2 , 3 );
+$a = rand(1);
+$a = foo();
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (variable))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (number)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (number)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (number))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)))))
+
+========================================
+nested calls
+========================================
+$a = abs(sin(deg_to_rad($b)));
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (call_expression
+        (identifier)
+        (call_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (variable)))))))
+
+========================================
+string concatenation
+========================================
+$a = "x" + $b + "y";
+$a="x"+$b;
+
+----------------------------------------
+
+(source_file
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (binary_expression
+          (string)
+          (operator)
+          (variable))
+        (operator)
+        (string))))
+  (expression_statement
+    (assignment_expression
+      (variable)
+      (operator)
+      (binary_expression
+        (string)
+        (operator)
+        (variable)))))
