@@ -55,15 +55,18 @@ jobs:
         with:
           python-version: "3.12"
       # NOTE: The Windows runner ships Visual Studio 2026, which the node-gyp bundled with npm
-      # cannot find. A current node-gyp can.
-      - name: Use a node-gyp that knows Visual Studio 2026
+      # cannot find. A current node-gyp can, so build the addon with it directly there.
+      - name: Install and build (Windows)
         if: runner.os == 'Windows'
         shell: bash
         run: |
           npm install -g node-gyp@latest
-          echo "npm_config_node_gyp=$(npm prefix -g)/node_modules/node-gyp/bin/node-gyp.js" >> "$GITHUB_ENV"
+          npm install --ignore-scripts
+          node-gyp rebuild
       # NOTE: Builds the native addon with node-gyp (needs a C compiler; every runner has one).
-      - run: npm install
+      - name: Install and build
+        if: runner.os != 'Windows'
+        run: npm install
       - run: npm run smoke
 
   python:
