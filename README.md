@@ -70,7 +70,8 @@ see `AGENTS.md`.
 Bump the version in `pyproject.toml`, `package.json`, `tree-sitter.json`, `CMakeLists.txt` and
 `Makefile` (`python scripts/check_version.py` checks they match), and merge to `master`. The
 release workflow then publishes to PyPI and npm and creates the GitHub release by itself. One-time
-setup: a PyPI trusted publisher for the `pypi` environment, and an `NPM_TOKEN` secret.
+setup: a trusted publisher for this repo on PyPI (environment `pypi`) and on npm. Neither needs
+a token or a secret.
 
 ## Check your own files for parsing issues
 
