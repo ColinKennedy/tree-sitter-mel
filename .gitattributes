@@ -1,0 +1,8 @@
+* text=auto
+*.mel text eol=lf
+*.ma text eol=lf
+src/** linguist-generated
+
+# Zig bindings
+build.zig linguist-generated
+build.zig.zon linguist-generated
