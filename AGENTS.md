@@ -46,4 +46,8 @@ Fetch the corpus once with `python scripts/fetch_corpus.py && python scripts/fet
 4. Commit regenerated `src/` with `grammar.js`.
 5. Keep the scripts and the grammar platform-neutral: no external scanner needing POSIX calls,
    no shell-only tooling in CI-critical paths.
-6. Do not publish to PyPI/npm or push tags. Releases are done by the maintainer.
+6. **Releases are automatic.** Bump the version in *all* of `pyproject.toml`, `package.json`,
+   `tree-sitter.json`, `CMakeLists.txt` and `Makefile` (`python scripts/check_version.py` must
+   pass; CI checks it), then merge to `master`. `.github/workflows/publish.yml` sees a version with
+   no `v<version>` tag, publishes to PyPI and npm, then tags and creates the GitHub release.
+   A merge that does not change the version releases nothing. Never create tags or publish by hand.

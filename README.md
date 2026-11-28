@@ -65,6 +65,13 @@ pip install ".[test]" && python -m unittest discover -v -s bindings/python/tests
 Every new syntax feature needs a case in `test/corpus/` (with whitespace variations) -
 see `AGENTS.md`.
 
+## Releasing
+
+Bump the version in `pyproject.toml`, `package.json`, `tree-sitter.json`, `CMakeLists.txt` and
+`Makefile` (`python scripts/check_version.py` checks they match), and merge to `master`. The
+release workflow then publishes to PyPI and npm and creates the GitHub release by itself. One-time
+setup: a PyPI trusted publisher for the `pypi` environment, and an `NPM_TOKEN` secret.
+
 ## Check your own files for parsing issues
 
 Parse a whole folder of `.mel` / `.ma` files and look for `ERROR` or `MISSING` in the output.

@@ -36,6 +36,8 @@ jobs:
           npx tree-sitter generate
           git diff --exit-code -- src
         shell: bash
+      - name: Every file that carries the version agrees on it
+        run: python scripts/check_version.py
       - name: Every file in examples/ parses without errors
         run: python scripts/check_corpus.py examples
 

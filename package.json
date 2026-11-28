@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-mel",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Parse Autodesk Maya's MEL (.mel) and Maya ASCII (.ma) files, using tree-sitter",
   "author": "Colin Kennedy",
   "license": "MIT",

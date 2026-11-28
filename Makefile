@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-mel
 HOMEPAGE_URL := https://github.com/colinkennedy/tree-sitter-mel
-VERSION := 0.1.0
+VERSION := 1.0.0
 
 # repository
 SRC_DIR := src

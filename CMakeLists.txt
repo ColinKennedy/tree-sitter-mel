@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-mel
-        VERSION "0.1.0"
+        VERSION "1.0.0"
         DESCRIPTION "Parse Autodesk Maya's MEL (.mel) and Maya ASCII (.ma) files, using tree-sitter"
         HOMEPAGE_URL "https://github.com/colinkennedy/tree-sitter-mel"
         LANGUAGES C)

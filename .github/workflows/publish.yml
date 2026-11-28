@@ -1,36 +1,59 @@
-name: Publish
+name: Release
+# Releasing = bumping the version (see scripts/check_version.py) and merging to master.
+# Nothing else to remember: when master has a version that has no `v<version>` tag yet, this
+# builds everything, publishes to PyPI and npm, then tags the commit and creates the GitHub
+# release. A merge that does not change the version does nothing.
 on:
   push:
-    tags:
-      - "v*"
-  # NOTE: A manual run builds and uploads the artifacts but does not publish them.
+    branches:
+      - master
+  # NOTE: A manual run builds and uploads the artifacts but never publishes.
   workflow_dispatch:
 
+# One release at a time; a second merge waits instead of racing the first.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  # NOTE: A tag push carries no branch, so this job checks that the tag is on master
-  # before any wheel is built.
-  master:
-    name: Tag is on master
+  version:
+    name: Decide whether to release
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.decide.outputs.version }}
+      publish: ${{ steps.decide.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 0
-      - name: Check that the tag was pushed from master
-        if: startsWith(github.ref, 'refs/tags/v')
+          python-version: "3.13"
+      - id: decide
         run: |
-          git fetch --no-tags origin master
-          if git merge-base --is-ancestor HEAD FETCH_HEAD
+          version="$(python scripts/check_version.py)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null 2>&1
           then
-              echo "$GITHUB_REF_NAME is on master."
+              echo "v$version is already released."
+              tag_exists=true
           else
-              echo "::error::$GITHUB_REF_NAME is not on master. Refusing to publish."
-              exit 1
+              tag_exists=false
+          fi
+
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$tag_exists" = "false" ]
+          then
+              echo "Releasing v$version."
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+              echo "Nothing to publish."
+              echo "publish=false" >> "$GITHUB_OUTPUT"
           fi
 
   wheels:
     name: Wheels - ${{ matrix.os }}
-    needs: [master]
+    needs: [version]
+    # NOTE: Build on every push to master (and manual runs) so a broken build is seen early,
+    # but only publish when the version is new.
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -46,7 +69,7 @@ jobs:
 
   sdist:
     name: Source distribution
-    needs: [master]
+    needs: [version]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,28 +82,9 @@ jobs:
           name: sdist
           path: dist/*.tar.gz
 
-  pypi:
-    name: Publish to PyPI
-    needs: [sdist, wheels]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      # Trusted Publishing: no API token is stored in the repository.
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: dist
-          pattern: "{wheels-*,sdist}"
-          merge-multiple: true
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          skip-existing: true
-
   prebuilds:
     name: Node prebuilds - ${{ matrix.os }}
-    needs: [master]
+    needs: [version]
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -93,7 +97,7 @@ jobs:
           node-version: 22
       # NOTE: The Windows runner ships Visual Studio 2026, which the node-gyp bundled with npm
       # cannot find. A current node-gyp can. `npm run` puts npm's bundled node-gyp first on PATH,
-      # so on Windows prebuildify is called directly to use the newer one.
+      # so prebuildify is called directly to use the newer one.
       - name: Use a node-gyp that knows Visual Studio 2026
         if: runner.os == 'Windows'
         shell: bash
@@ -107,10 +111,31 @@ jobs:
           name: prebuilds-${{ matrix.os }}
           path: prebuilds/
 
+  pypi:
+    name: Publish to PyPI
+    needs: [version, sdist, wheels]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      # Trusted Publishing: no API token is stored in the repository.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "{wheels-*,sdist}"
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # NOTE: Lets a re-run after a half-finished release pass instead of failing on files
+          # PyPI already has.
+          skip-existing: true
+
   npm:
     name: Publish to npm
-    needs: [prebuilds]
-    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [version, prebuilds]
+    if: needs.version.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -127,6 +152,39 @@ jobs:
           pattern: prebuilds-*
           merge-multiple: true
       - run: npm install --ignore-scripts
-      - run: npm publish --provenance --access public
+      - name: Publish (skipped if this version is already on npm)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          if npm view "tree-sitter-mel@$VERSION" version > /dev/null 2>&1
+          then
+              echo "tree-sitter-mel@$VERSION is already on npm."
+          else
+              npm publish --provenance --access public
+          fi
+
+  github-release:
+    name: Tag and GitHub release
+    # NOTE: Last on purpose. If PyPI or npm failed there is no tag, so the next run retries.
+    needs: [version, pypi, npm]
+    if: needs.version.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: "{wheels-*,sdist}"
+          merge-multiple: true
+      - name: Create the tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" dist/* \
+              --target "$GITHUB_SHA" \
+              --title "v$VERSION" \
+              --generate-notes
